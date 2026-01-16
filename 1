@@ -1,0 +1,52 @@
+#include <iostream>
+using namespace std;
+int main() {
+	setlocale(0, "");
+	int num[5] = { 1, 2, 3, 4, 5 }; // начальный массив
+
+    int first = num[3];     // получаем первый элемент
+    
+    cout << first << endl;    // 1
+    
+    cout << num[0] << endl; // 34
+
+    // длина массива два способа через sizof и size
+    cout << sizeof(num) / sizeof(num[0]) << " - Длина через sizof" << endl;
+    int dlina = size(num);
+    cout << dlina << " - Дилна через size\n" << endl;
+
+    // вывод через обычный for всех елементов в массиве
+    int n = dlina;
+    for (int i = 0; i < n; i++) {
+        cout << num[i] << endl;
+    }
+    cout << endl;
+    // сумма всех елементов в массиве
+    int sum{};
+    for (int i{}; i < size(num); sum += num[i++]);
+    cout << "Sum: " << sum << endl;
+
+    // вевод через специаольный for всех елементов в массиве
+    for (auto n : num) {
+        cout << n << endl;
+    }
+
+    const int max{ 6 };     // максимальная длина массива - не больше 6 чисел
+    int numbers[max];       // массив для ввода чисел
+
+    // создание массива пользователем
+    int i{};        // счетчик введенных чисел
+    cout << "Enter numbers" << endl;
+    while (i < max)
+    {
+        cin >> numbers[i];    // вводим число
+        i++;
+    }
+    cout << endl;
+    // выводим массив
+    for (i = 0; i < max; ++i)
+    {
+        cout << numbers[i] << "\t";
+    }
+    cout << endl;
+}
